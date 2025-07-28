@@ -1,4 +1,4 @@
-import assert = require("node:assert");
+import * as assert from "node:assert";
 
 // 1. Ordered marker patterns (prioritize Roman numerals over letters)
 const notationPatterns = [
@@ -6,8 +6,8 @@ const notationPatterns = [
   { key: "numericPeriod",        re: /^\d+\./ },
   { key: "numericParen",         re: /^\d+\)/ },
   { key: "numericParenthetical", re: /^\(\d+\)/ },
-  { key: "numericBracket",       re: /^\[\d+\]/ },
-  { key: "numericBrace",         re: /^\{\d+\}/ },
+  { key: "numericBracket",       re: /^\[\d+]/ },
+  { key: "numericBrace",         re: /^\{\d+}/ },
   { key: "numericAngle",         re: /^<\d+>/ },
 
   // Alphabetical
@@ -15,21 +15,21 @@ const notationPatterns = [
   { key: "alphaParenUpper",   re: /^[A-Z]\)/ },
   { key: "alphaPeriodLower",  re: /^[a-z]\./ },
   { key: "alphaParenLower",   re: /^[a-z]\)/ },
-  { key: "alphaBracketUpper", re: /^\[[A-Z]\]/ },
+  { key: "alphaBracketUpper", re: /^\[[A-Z]]/ },
 
   // Roman Numerals
   { key: "numeralPeriodUpper",  re: /^[IVXLCDM]+\./ },
   { key: "numeralParenUpper",   re: /^[IVXLCDM]+\)/ },
   { key: "numeralPeriodLower",  re: /^[ivxlcdm]+\./ },
   { key: "numeralParenLower",   re: /^[ivxlcdm]+\)/ },
-  { key: "numeralBracketUpper", re: /^\[[IVXLCDM]+\]/ },
+  { key: "numeralBracketUpper", re: /^\[[IVXLCDM]+]/ },
 
   // Bullets
-  { key: "bulletSolid",        re: /^[\u2022]/ },
-  { key: "bulletTriangular",   re: /^[\u2023]/ },
-  { key: "bulletHollow",       re: /^[\u25CB]/ },
-  { key: "bulletEnDash",       re: /^[\u2013]/ },
-  { key: "bulletEmDash",       re: /^[\u2014]/ },
+  { key: "bulletSolid",        re: /^\u2022/ },
+  { key: "bulletTriangular",   re: /^\u2023/ },
+  { key: "bulletHollow",       re: /^\u25CB/ },
+  { key: "bulletEnDash",       re: /^\u2013/ },
+  { key: "bulletEmDash",       re: /^\u2014/ },
   { key: "bulletHyphen",       re: /^-/ },
   { key: "bulletAsterisk",     re: /^\*/ },
   { key: "bulletPlus",         re: /^\+/ },
