@@ -2,33 +2,44 @@ import assert = require("node:assert");
 
 // 1. Ordered marker patterns (prioritize Roman numerals over letters)
 const notationPatterns = [
-    // Numeric
-    { key: "numericPeriod",        re: /^\d+\./ },
-    { key: "numericParen",         re: /^\d+\)/ },
-    { key: "numericParenthetical", re: /^\(\d+\)/ },
-    { key: "numericBracket",       re: /^\[\d+]/ },
-    { key: "numericBrace",         re: /^\{\d+}/ },
-    { key: "numericAngle",         re: /^<\d+>/ },
+  // Numeric
+  { key: "numericPeriod",        re: /^\d+\./ },
+  { key: "numericParen",         re: /^\d+\)/ },
+  { key: "numericParenthetical", re: /^\(\d+\)/ },
+  { key: "numericBracket",       re: /^\[\d+\]/ },
+  { key: "numericBrace",         re: /^\{\d+\}/ },
+  { key: "numericAngle",         re: /^<\d+>/ },
 
-    // Roman Numerals
-    { key: "numeralPeriodUpper",  re: /^[IVXLCDM]+\./ },
-    { key: "numeralParenUpper",   re: /^[IVXLCDM]+\)/ },
-    { key: "numeralPeriodLower",  re: /^[ivxlcdm]+\./ },
-    { key: "numeralParenLower",   re: /^[ivxlcdm]+\)/ },
-    { key: "numeralBracketUpper", re: /^\[[IVXLCDM]+]/ },
+  // Alphabetical
+  { key: "alphaPeriodUpper",  re: /^[A-Z]\./ },
+  { key: "alphaParenUpper",   re: /^[A-Z]\)/ },
+  { key: "alphaPeriodLower",  re: /^[a-z]\./ },
+  { key: "alphaParenLower",   re: /^[a-z]\)/ },
+  { key: "alphaBracketUpper", re: /^\[[A-Z]\]/ },
 
-    // Alphabetical
-    { key: "alphaPeriodUpper",  re: /^[A-Z]\./ },
-    { key: "alphaParenUpper",   re: /^[A-Z]\)/ },
-    { key: "alphaPeriodLower",  re: /^[a-z]\./ },
-    { key: "alphaParenLower",   re: /^[a-z]\)/ },
-    { key: "alphaBracketUpper", re: /^\[[A-Z]]/ },
+  // Roman Numerals
+  { key: "numeralPeriodUpper",  re: /^[IVXLCDM]+\./ },
+  { key: "numeralParenUpper",   re: /^[IVXLCDM]+\)/ },
+  { key: "numeralPeriodLower",  re: /^[ivxlcdm]+\./ },
+  { key: "numeralParenLower",   re: /^[ivxlcdm]+\)/ },
+  { key: "numeralBracketUpper", re: /^\[[IVXLCDM]+\]/ },
 
-    // Bullets
-    { key: "bulletSolid",     re: /^\u2022/ },
-    { key: "bulletHyphen",    re: /^-/ },
-    { key: "bulletAsterisk",  re: /^\*/ },
-    { key: "bulletPlus",      re: /^\+/ }
+  // Bullets
+  { key: "bulletSolid",        re: /^[\u2022]/ },
+  { key: "bulletTriangular",   re: /^[\u2023]/ },
+  { key: "bulletHollow",       re: /^[\u25CB]/ },
+  { key: "bulletEnDash",       re: /^[\u2013]/ },
+  { key: "bulletEmDash",       re: /^[\u2014]/ },
+  { key: "bulletHyphen",       re: /^-/ },
+  { key: "bulletAsterisk",     re: /^\*/ },
+  { key: "bulletPlus",         re: /^\+/ },
+
+  // Other & Region‐Specific
+  { key: "circledDigit",       re: /^[\u2460-\u2473]/ },
+  { key: "circledParenDigit",  re: /^[\u2474-\u2487]/ },
+  { key: "squareBullet",       re: /^[\u25AA]/ },
+  { key: "pointerBullet",      re: /^[\u25BA]/ },
+  { key: "smallPointerBullet", re: /^[\u25B8]/ }
 ];
 
 // Bullet keys that allow repeated nesting
