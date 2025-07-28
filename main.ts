@@ -1,154 +1,207 @@
-import * as assert from "node:assert";
+import * as assert from 'node:assert'
 
-// 1. Ordered marker patterns (prioritize Roman numerals over letters)
+// ----------------------------------------------------------------------------
+// 1. Full, Ordered marker patterns
+//
+//    We order Roman‐numeral patterns before alphabetical to ensure `i)`
+//    matches as a numeral, not a letter. Numeric, bullets, and region‐
+//    specific markers follow.
+// ----------------------------------------------------------------------------
 const notationPatterns = [
-  // Numeric
-  { key: "numericPeriod",        re: /^\d+\./ },
-  { key: "numericParen",         re: /^\d+\)/ },
-  { key: "numericParenthetical", re: /^\(\d+\)/ },
-  { key: "numericBracket",       re: /^\[\d+]/ },
-  { key: "numericBrace",         re: /^\{\d+}/ },
-  { key: "numericAngle",         re: /^<\d+>/ },
+	// Numeric List Markers
+	{ key: 'numericPeriod', re: /^\d+\./ },
+	{ key: 'numericParen', re: /^\d+\)/ },
+	{ key: 'numericParenthetical', re: /^\(\d+\)/ },
+	{ key: 'numericBracket', re: /^\[\d+\]/ },
+	{ key: 'numericBrace', re: /^\{\d+\}/ },
+	{ key: 'numericAngle', re: /^<\d+>/ },
 
-  // Alphabetical
-  { key: "alphaPeriodUpper",  re: /^[A-Z]\./ },
-  { key: "alphaParenUpper",   re: /^[A-Z]\)/ },
-  { key: "alphaPeriodLower",  re: /^[a-z]\./ },
-  { key: "alphaParenLower",   re: /^[a-z]\)/ },
-  { key: "alphaBracketUpper", re: /^\[[A-Z]]/ },
+	// Roman‐Numeral List Markers
+	{ key: 'numeralPeriodUpper', re: /^[IVXLCDM]+\./ },
+	{ key: 'numeralParenUpper', re: /^[IVXLCDM]+\)/ },
+	{ key: 'numeralPeriodLower', re: /^[ivxlcdm]+\./ },
+	{ key: 'numeralParenLower', re: /^[ivxlcdm]+\)/ },
+	{ key: 'numeralBracketUpper', re: /^\[[IVXLCDM]+\]/ },
 
-  // Roman Numerals
-  { key: "numeralPeriodUpper",  re: /^[IVXLCDM]+\./ },
-  { key: "numeralParenUpper",   re: /^[IVXLCDM]+\)/ },
-  { key: "numeralPeriodLower",  re: /^[ivxlcdm]+\./ },
-  { key: "numeralParenLower",   re: /^[ivxlcdm]+\)/ },
-  { key: "numeralBracketUpper", re: /^\[[IVXLCDM]+]/ },
+	// Alphabetical List Markers
+	{ key: 'alphaPeriodUpper', re: /^[A-Z]\./ },
+	{ key: 'alphaParenUpper', re: /^[A-Z]\)/ },
+	{ key: 'alphaPeriodLower', re: /^[a-z]\./ },
+	{ key: 'alphaParenLower', re: /^[a-z]\)/ },
+	{ key: 'alphaBracketUpper', re: /^\[[A-Z]\]/ },
 
-  // Bullets
-  { key: "bulletSolid",        re: /^\u2022/ },
-  { key: "bulletTriangular",   re: /^\u2023/ },
-  { key: "bulletHollow",       re: /^\u25CB/ },
-  { key: "bulletEnDash",       re: /^\u2013/ },
-  { key: "bulletEmDash",       re: /^\u2014/ },
-  { key: "bulletHyphen",       re: /^-/ },
-  { key: "bulletAsterisk",     re: /^\*/ },
-  { key: "bulletPlus",         re: /^\+/ },
+	// Bullet List Markers
+	{ key: 'bulletSolid', re: /^[\u2022]/ },
+	{ key: 'bulletTriangular', re: /^[\u2023]/ },
+	{ key: 'bulletHollow', re: /^[\u25CB]/ },
+	{ key: 'bulletEnDash', re: /^[\u2013]/ },
+	{ key: 'bulletEmDash', re: /^[\u2014]/ },
+	{ key: 'bulletHyphen', re: /^-/ },
+	{ key: 'bulletAsterisk', re: /^\*/ },
+	{ key: 'bulletPlus', re: /^\+/ },
 
-  // Other & Region‐Specific
-  { key: "circledDigit",       re: /^[\u2460-\u2473]/ },
-  { key: "circledParenDigit",  re: /^[\u2474-\u2487]/ },
-  { key: "squareBullet",       re: /^[\u25AA]/ },
-  { key: "pointerBullet",      re: /^[\u25BA]/ },
-  { key: "smallPointerBullet", re: /^[\u25B8]/ }
-];
+	// Other & Region‐Specific Markers
+	{ key: 'circledDigit', re: /^[\u2460-\u2473]/ },
+	{ key: 'circledParenDigit', re: /^[\u2474-\u2487]/ },
+	{ key: 'squareBullet', re: /^[\u25AA]/ },
+	{ key: 'pointerBullet', re: /^[\u25BA]/ },
+	{ key: 'smallPointerBullet', re: /^[\u25B8]/ },
+]
 
-// Bullet keys that allow repeated nesting
-const bulletKeys = new Set(['bulletHyphen','bulletAsterisk','bulletPlus']);
+// ----------------------------------------------------------------------------
+// 2. Bullet keys that allow *repeated* nesting of the same marker.
+// ----------------------------------------------------------------------------
+const bulletKeys = new Set([
+	'bulletHyphen',
+	'bulletAsterisk',
+	'bulletPlus',
+])
 
-// Configuration
-const INDENT_SIZE = 2;
+// ----------------------------------------------------------------------------
+// 3. Configuration
+// ----------------------------------------------------------------------------
+const INDENT_SIZE = 2
 
-// 2. Detect the smallest consistent indent unit from spacing-only lines
-function detectIndentUnit(text) {
-    const indents = [];
-    for (let line of text.split('\n')) {
-        if (!line.trim()) continue;
-        const lead = line.match(/^ +(?=\S)/);
-        if (lead && !detectMarker(line.trim())) {
-            indents.push(lead[0].length);
-        }
-    }
-    return indents.length ? Math.min(...indents) : null;
+// ----------------------------------------------------------------------------
+// 4. Detect the smallest consistent indent unit from spacing‐only lines.
+// ----------------------------------------------------------------------------
+function detectIndentUnit(text: string): number | null {
+	const depths: number[] = []
+	for (const line of text.split('\n')) {
+		if (!line.trim()) continue
+		const m = line.match(/^ +(?=\S)/)
+		if (m && !detectMarker(line.trim())) {
+			depths.push(m[0].length)
+		}
+	}
+	return depths.length ? Math.min(...depths) : null
 }
 
-// 3. Try to match a marker in the given line
-function detectMarker(line: string) {
-    for (let { key, re } of notationPatterns) {
-        const m = line.match(re);
-        if (m) return { key, token: m[0] };
-    }
-    return null;
+// ----------------------------------------------------------------------------
+// 5. Try to match a marker in the given trimmed line.
+//    Returns `{ key, token }` if found, else `null`.
+// ----------------------------------------------------------------------------
+function detectMarker(line: string): { key: string, token: string } | null {
+	for (const { key, re } of notationPatterns) {
+		const m = line.match(re)
+		if (m) {
+			return { key, token: m[0] }
+		}
+	}
+	return null
 }
 
+// ----------------------------------------------------------------------------
+// 6. Main re-indent function
+//
+//    - handles blank lines (reset context)
+//    - marker‐based items with correct nesting & repeated bullets
+//    - multi‐line continuations
+//    - spacing‐only outlines
+//    - everything else passes through
+// ----------------------------------------------------------------------------
+function reindentAdvanced(text: string): string {
+	// Determine indent unit from pure-spacing lines
+	const indentUnit = detectIndentUnit(text)
 
-// 4. The main reindent function
-function reindentAdvanced(text: string) {
-    const indentUnit = detectIndentUnit(text);
-    const stack      = [];
-    let prevType     = 'other';   // 'marker' | 'continuation' | 'spacing' | 'other'
-    let prevIndent   = '';
+	// Stack of marker keys to compute nesting levels
+	const stack: string[] = []
 
-    return text
-        .split('\n')
-        .map(rawLine => {
-            // 4a. Blank line → reset everything
-            if (!rawLine.trim()) {
-                prevType = 'other';
-                stack.length = 0;
-                prevIndent = '';
-                return '';
-            }
+	// Track last line type & its indent for continuations
+	let prevType = 'other' // "marker" | "continuation" | "spacing" | "other"
+	let prevIndent = '' // prefix for continuation lines
 
-            // Compute leading spaces and trimmed content
-            const trimmed     = rawLine.trimStart();
-            const leading     = rawLine.length - trimmed.length;
-            const markerInfo  = detectMarker(trimmed);
+	// Remember raw leading‐spaces of last marker line
+	let lastMarkerLeading: number | null = null
 
-            // 4b. Marker-based item (only if not a deep spacing indent)
-            if (markerInfo && (indentUnit === null || leading < indentUnit)) {
-                const { key, token } = markerInfo;
-                const content        = trimmed.slice(token.length).trimStart();
+	return text
+		.split('\n')
+		.map((rawLine) => {
+			// 6a. Blank line → reset all context
+			if (!rawLine.trim()) {
+				prevType = 'other'
+				stack.length = 0
+				prevIndent = ''
+				lastMarkerLeading = null
+				return ''
+			}
 
-                // Reset on context switch (after non-list or spacing)
-                if (prevType !== 'marker' && prevType !== 'continuation') {
-                    stack.length = 0;
-                }
+			// Compute trimmed content & leading‐spaces count
+			const trimmed = rawLine.trimStart()
+			const leading = rawLine.length - trimmed.length
 
-                // Nest or reuse
-                const idx = stack.indexOf(key);
-                if (idx === -1) {
-                    stack.push(key);
-                } else {
-                    stack.length = idx + 1;
-                }
+			// Attempt to detect a list marker
+			const info = detectMarker(trimmed)
 
-                const level    = stack.indexOf(key);
-                const indent   = ' '.repeat(level * INDENT_SIZE);
+			// Marker‐based list item
+			if (info) {
+				const { key, token } = info
+				const content = trimmed.slice(token.length).trimStart()
 
-                // For continuations: indent under the content, not the marker
-                prevIndent     = indent + ' '.repeat(token.length + 1);
-                prevType       = 'marker';
+				// Decide whether to push new nesting or reuse
+				if (prevType === 'spacing' || prevType === 'continuation') {
+					// spacing‐only or continuing lines always nest deeper
+					stack.push(key)
+				}
+				else if (
+					bulletKeys.has(key)
+					&& lastMarkerLeading !== null
+					&& leading > lastMarkerLeading
+				) {
+					// repeatable bullet & truly more indented → nest deeper
+					stack.push(key)
+				}
+				else {
+					// non‐repeatable or same‐level bullet: reuse existing level
+					const idx = stack.indexOf(key)
+					if (idx === -1) stack.push(key)
+					else stack.length = idx + 1
+				}
 
-                return `${indent}${token} ${content}`;
-            }
+				// Record this marker's raw indent for next bullet check
+				lastMarkerLeading = leading
+				prevType = 'marker'
 
-            // 4c. Continuation line of the previous list item
-            if (prevType === 'marker' || prevType === 'continuation') {
-                prevType = 'continuation';
-                return prevIndent + trimmed;
-            }
+				// Build output indent from stack depth
+				const level = stack.length - 1
+				const indent = ' '.repeat(level * INDENT_SIZE)
 
-            // 4d. Spacing-only outline (tabs/spaces, no marker)
-            if (indentUnit !== null && leading >= indentUnit) {
-                const level = Math.floor(leading / indentUnit);
-                const indent = ' '.repeat(level * INDENT_SIZE);
+				// Prepare continuation prefix
+				prevIndent = indent + ' '.repeat(token.length + 1)
 
-                // This is a separate outline context
-                prevType = 'spacing';
-                stack.length = 0;
+				// Emit normalized marker + content
+				return `${indent}${token} ${content}`
+			}
 
-                return indent + trimmed;
-            }
+			// Continuation of previous list item
+			if (prevType === 'marker' || prevType === 'continuation') {
+				prevType = 'continuation'
+				return prevIndent + trimmed
+			}
 
-            // 4e. Anything else: leave unchanged
-            prevType = 'other';
-            stack.length = 0;
-            return rawLine;
-        })
-        .join('\n');
+			// Spacing‐only outline (no marker but indented)
+			if (indentUnit !== null && leading >= indentUnit) {
+				const level = Math.floor(leading / indentUnit)
+				const indent = ' '.repeat(level * INDENT_SIZE)
+
+				prevType = 'spacing'
+				stack.length = 0 // break list context
+				lastMarkerLeading = null // no marker to compare
+				return indent + trimmed
+			}
+
+			// Anything else: leave unchanged, reset context
+			prevType = 'other'
+			stack.length = 0
+			lastMarkerLeading = null
+			return rawLine
+		})
+		.join('\n')
 }
 
-
+// ----------------------------------------------------------------------------
+// 7. Example & Self‐Test
+// ----------------------------------------------------------------------------
 const input = `
 1. Root item line one
    still part of root item
@@ -169,7 +222,7 @@ b) Back to level 1
 + Plus for even deeper
 
 1. New section root (reset on blank)
-`.trim();
+`.trim()
 
 const expected = `
 1. Root item line one
@@ -187,15 +240,12 @@ const expected = `
 - Another bullet at same level
 - Yet another
   - Nested bullet via spacing
-  * Repeated asterisk for deeper nesting
-    + Plus for even deeper
+    * Repeated asterisk for deeper nesting
+      + Plus for even deeper
 
 1. New section root (reset on blank)
 `.trim()
 
 const actual = reindentAdvanced(input)
-
-console.log('--- Original ---\n' + input);
-console.log('\n--- Reindented ---\n' + actual);
-
-assert.strictEqual(actual, expected);
+console.log('--- Reindented ---\n' + actual)
+assert.strictEqual(actual, expected)
