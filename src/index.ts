@@ -1,8 +1,11 @@
-import { readFileSync, writeFileSync } from 'fs'
+export class TextIndenter {
+	private INDENT_SIZE = 4
 
-class TextIndenter {
-	private readonly INDENT_SIZE = 4
-
+	/**
+	 * Indents hierarchical text based on list markers and document structure
+	 * @param input - The input text to be indented
+	 * @returns The indented text with proper hierarchy
+	 */
 	public indentText(input: string): string {
 		const lines = input.split('\n')
 		const result: string[] = []
@@ -151,21 +154,11 @@ class TextIndenter {
 	}
 }
 
-const indenter = new TextIndenter()
-
-try {
-	const content = readFileSync('input.txt', 'utf-8')
-	const indented = indenter.indentText(content)
-
-	writeFileSync('output.txt', indented, 'utf-8')
-
-	console.log('✅ Successfully indented text and saved to: output.txt')
-
-	console.log('\n📝 Input (first 50 lines):')
-	console.log(content.split('\n').slice(0, 50).join('\n'))
-	console.log('\n📝 Output (first 50 lines):')
-	console.log(indented.split('\n').slice(0, 50).join('\n'))
+// Export a convenience function for simple usage
+export function indentText(input: string): string {
+	const indenter = new TextIndenter()
+	return indenter.indentText(input)
 }
-catch (error) {
-	console.error('❌ Error processing file:', error)
-}
+
+// Default export
+export default TextIndenter

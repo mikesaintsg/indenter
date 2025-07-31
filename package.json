@@ -1,15 +1,57 @@
 {
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "main": "node --import=tsx main.ts",
-    "format": "eslint . --fix"
+  "name": "hierarchical-text-indenter",
+  "version": "1.0.0",
+  "description": "A TypeScript library for automatically indenting hierarchical text with support for various list markers including numbers, letters, and roman numerals",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "indent": "dist/cli.js"
   },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "tsx commands/test.ts",
+    "lint": "eslint . --fix",
+    "clean": "rimraf dist tmp",
+    "prepublishOnly": "npm run clean && npm test && npm run build",
+    "demo": "tsx src/cli.ts --demo"
+  },
+  "keywords": [
+    "text",
+    "indentation",
+    "hierarchical",
+    "list",
+    "formatting",
+    "typescript",
+    "cli",
+    "text-processing",
+    "document-formatting"
+  ],
+  "author": "Mike Garcia",
+  "license": "MIT",
+  "files": [
+    "dist/**/*",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "type": "module",
   "devDependencies": {
-    "@nuxt/eslint-config": "^1.7.1",
-    "@types/node": "^24.1.0",
+    "@types/node": "^20.0.0",
     "eslint": "^9.32.0",
-    "tsx": "^4.20.3",
-    "typescript": "^5.9.2"
-  }
+    "rimraf": "^5.0.0",
+    "tsup": "^8.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/hierarchical-text-indenter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/hierarchical-text-indenter/issues"
+  },
+  "homepage": "https://github.com/yourusername/hierarchical-text-indenter#readme"
 }
