@@ -149,23 +149,23 @@ class TextIndenter {
 			indentStack.length = newLevel + 1
 		}
 	}
-
-	public indentFile(inputPath: string, outputPath?: string): void {
-		try {
-			const content = readFileSync(inputPath, 'utf-8')
-			const indented = this.indentText(content)
-
-			const output = outputPath || 'output.txt'
-			writeFileSync(output, indented, 'utf-8')
-
-			console.log(` ✅ Successfully indented text and saved to: ${output}`)
-		}
-		catch (error) {
-			console.error(` ❌ Error processing file: ${error}`)
-		}
-	}
 }
 
 const indenter = new TextIndenter()
 
-indenter.indentFile('input.txt')
+try {
+	const content = readFileSync('input.txt', 'utf-8')
+	const indented = indenter.indentText(content)
+
+	writeFileSync('output.txt', indented, 'utf-8')
+
+	console.log('✅ Successfully indented text and saved to: output.txt')
+
+	console.log('\n📝 Input (first 50 lines):')
+	console.log(content.split('\n').slice(0, 50).join('\n'))
+	console.log('\n📝 Output (first 50 lines):')
+	console.log(indented.split('\n').slice(0, 50).join('\n'))
+}
+catch (error) {
+	console.error('❌ Error processing file:', error)
+}
