@@ -54,8 +54,8 @@ class TestRunner {
 	}
 
 	private getUserChoice(): Promise<string> {
-		return new Promise((resolve) => {
-			const readline = require('readline')
+		return new Promise(async (resolve) => {
+			const readline = await import('readline')
 			const rl = readline.createInterface({
 				input: process.stdin,
 				output: process.stdout
