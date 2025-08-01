@@ -96,386 +96,320 @@ A. First section
     1. First item
         a. Sub item
             (1) Nested item
-                (i) Roman numeral item
+                    (i) Roman numeral item
 ```
 
-### Using the Class
+### Using the Class API
 
 ```typescript
-import { TextIndenter } from 'hierarchical-text-indenter'
+import { HierarchicalIndenter } from 'hierarchical-text-indenter'
 
-const indenter = new TextIndenter()
-const result = indenter.indentText(yourText)
+const indenter = new HierarchicalIndenter()
+const result = indenter.indentText(input)
 ```
-
-### CommonJS Support
-
-```javascript
-const { indentText } = require('hierarchical-text-indenter')
-
-const result = indentText(yourText)
-```
-
-## Hierarchy Levels
-
-The library recognizes the following hierarchy levels with 4-space indentation:
-
-| Level | Pattern | Example | Indentation |
-|-------|---------|---------|-------------|
-| 0 | `A.`, `B.`, `C.` | Main sections | 0 spaces |
-| 1 | `1.`, `2.`, `3.` | Numbered items | 4 spaces |
-| 2 | `a.`, `b.`, `c.` | Lettered sub-items | 8 spaces |
-| 3 | `(1)`, `(2)`, `(3)` | Parenthetical numbered | 12 spaces |
-| 4 | `(a)`, `(b)`, `(c)` | Parenthetical lettered | 16 spaces |
-| 5 | `(i)`, `(ii)`, `(iii)` | Parenthetical roman numerals | 20 spaces |
 
 ## Examples
 
-### Complex Governance Document
+### Basic Hierarchy
 
-```typescript
-import { indentText } from 'hierarchical-text-indenter'
-
-const governanceText = `COMPREHENSIVE POLICY FRAMEWORK
-
-A. Governance Structure
-The organizational framework shall encompass multiple layers of oversight.
-
-1. Executive Committee
-Primary decision-making body with broad administrative authority.
-
-a. Chairman responsibilities include:
-(1) Strategic planning oversight;
-(2) Board meeting coordination;
-(3) External stakeholder relations:
-(a) Government liaison activities;
-(b) Industry partnership management;
-(i) Technology vendor relationships
-(ii) Academic institution collaborations
-(iii) Research consortium participation
-(4) Performance evaluation systems:
-(a) Key performance indicators;
-(b) Quarterly assessment protocols;
-(i) Financial metrics analysis
-(ii) Operational efficiency measurements
-
-b. Vice-Chairman duties encompass:
-(1) Operational oversight responsibilities;
-(2) Committee coordination activities;
-
-2. Audit and Compliance Division
-Independent oversight mechanism ensuring regulatory adherence.
-
-B. Implementation Guidelines
-
-1. Phase One Requirements
-Initial deployment activities and milestone achievements.
-
-| Implementation Phase | Duration | Key Deliverables |
-|---------------------|----------|------------------|
-| Planning Phase:     | 6 months | Strategic roadmap |
-| Development Phase:  | 12 months| Core systems     |
-| Testing Phase:      | 3 months | Quality assurance|
-
-The above timeline represents critical project milestones.`
-
-const indented = indentText(governanceText)
-// Produces properly nested, indented output
+**Input:**
+```
+A. First section
+1. First item
+a. Sub item
+(1) Nested item
+(i) Roman numeral item
 ```
 
 **Output:**
 ```
-COMPREHENSIVE POLICY FRAMEWORK
-
-A. Governance Structure
-    The organizational framework shall encompass multiple layers of oversight.
-
-    1. Executive Committee
-        Primary decision-making body with broad administrative authority.
-
-        a. Chairman responsibilities include:
-            (1) Strategic planning oversight;
-            (2) Board meeting coordination;
-            (3) External stakeholder relations:
-                (a) Government liaison activities;
-                (b) Industry partnership management;
-                    (i) Technology vendor relationships
-                    (ii) Academic institution collaborations
-                    (iii) Research consortium participation
-            (4) Performance evaluation systems:
-                (a) Key performance indicators;
-                (b) Quarterly assessment protocols;
-                    (i) Financial metrics analysis
-                    (ii) Operational efficiency measurements
-
-        b. Vice-Chairman duties encompass:
-            (1) Operational oversight responsibilities;
-            (2) Committee coordination activities;
-
-    2. Audit and Compliance Division
-        Independent oversight mechanism ensuring regulatory adherence.
-
-B. Implementation Guidelines
-
-    1. Phase One Requirements
-        Initial deployment activities and milestone achievements.
-
-        | Implementation Phase | Duration | Key Deliverables |
-        |---------------------|----------|------------------|
-        | Planning Phase:     | 6 months | Strategic roadmap |
-        | Development Phase:  | 12 months| Core systems     |
-        | Testing Phase:      | 3 months | Quality assurance|
-
-        The above timeline represents critical project milestones.
+A. First section
+    1. First item
+        a. Sub item
+            (1) Nested item
+                    (i) Roman numeral item
 ```
 
-### Technical Architecture Specification
+### Mixed Markers
 
-```typescript
-const architectureSpec = `SYSTEM ARCHITECTURE SPECIFICATION
-
-A. Core Infrastructure Components
-Foundational elements supporting the entire platform ecosystem.
-
-1. Database Layer Architecture
-Multi-tier data storage and retrieval mechanisms.
-
-a. Primary database configurations:
-(1) Master-slave replication setup;
-(2) Automated backup procedures;
-(3) Performance optimization strategies:
-(a) Index management protocols;
-(b) Query optimization techniques;
-(i) Execution plan analysis
-(ii) Cache utilization patterns
-(iii) Memory allocation algorithms
-(4) Security implementation measures:
-(a) Access control mechanisms;
-(b) Encryption standards compliance;
-(i) Data-at-rest encryption protocols
-(ii) Transmission security requirements
-
-b. Secondary storage systems:
-(1) Archive data management;
-(2) Disaster recovery protocols;
-
-2. Application Server Configuration
-Middleware components and service orchestration.
-
-B. Integration Specifications
-
-1. API Design Standards
-RESTful service implementation guidelines.
-
-| Endpoint Category | HTTP Method | Authentication | Rate Limit |
-|------------------|-------------|----------------|------------|
-| User Management: | GET/POST    | OAuth 2.0      | 1000/hour  |
-| Data Operations: | ALL         | API Key        | 5000/hour  |
-| Admin Functions: | POST/PUT    | JWT Token      | 100/hour   |
-
-All endpoints must implement proper error handling and logging.`
-
-const result = indentText(architectureSpec)
-// Tables are preserved and properly indented
+**Input:**
+```
+A. Executive Summary
+B. Implementation Plan
+1. Phase One
+a. Initial setup
+b. Configuration
+(1) Database setup
+(2) Security configuration
+(i) Authentication
+(ii) Authorization
+2. Phase Two
+a. Testing
+b. Deployment
+C. Conclusion
 ```
 
 **Output:**
 ```
-SYSTEM ARCHITECTURE SPECIFICATION
-
-A. Core Infrastructure Components
-    Foundational elements supporting the entire platform ecosystem.
-
-    1. Database Layer Architecture
-        Multi-tier data storage and retrieval mechanisms.
-
-        a. Primary database configurations:
-            (1) Master-slave replication setup;
-            (2) Automated backup procedures;
-            (3) Performance optimization strategies:
-                (a) Index management protocols;
-                (b) Query optimization techniques;
-                    (i) Execution plan analysis
-                    (ii) Cache utilization patterns
-                    (iii) Memory allocation algorithms
-            (4) Security implementation measures:
-                (a) Access control mechanisms;
-                (b) Encryption standards compliance;
-                    (i) Data-at-rest encryption protocols
-                    (ii) Transmission security requirements
-
-        b. Secondary storage systems:
-            (1) Archive data management;
-            (2) Disaster recovery protocols;
-
-    2. Application Server Configuration
-        Middleware components and service orchestration.
-
-B. Integration Specifications
-
-    1. API Design Standards
-        RESTful service implementation guidelines.
-
-        | Endpoint Category | HTTP Method | Authentication | Rate Limit |
-        |------------------|-------------|----------------|------------|
-        | User Management: | GET/POST    | OAuth 2.0      | 1000/hour  |
-        | Data Operations: | ALL         | API Key        | 5000/hour  |
-        | Admin Functions: | POST/PUT    | JWT Token      | 100/hour   |
-
-        All endpoints must implement proper error handling and logging.
+A. Executive Summary
+B. Implementation Plan
+    1. Phase One
+        a. Initial setup
+        b. Configuration
+            (1) Database setup
+            (2) Security configuration
+                    (i) Authentication
+                    (ii) Authorization
+    2. Phase Two
+        a. Testing
+        b. Deployment
+C. Conclusion
 ```
 
-### Advanced Nested Structure with Mixed Content
+### Complex Document Structure
 
-```typescript
-const advancedExample = `RESEARCH METHODOLOGY FRAMEWORK
-
-A. Quantitative Analysis Protocols
-Statistical methods and data collection procedures.
-
-1. Data Collection Strategies
-Systematic approaches to gathering empirical evidence.
-
-a. Survey methodologies encompass:
-(1) Population sampling techniques;
-(2) Questionnaire design principles;
-(3) Response validation procedures:
-(a) Cross-validation methods;
-(b) Statistical significance testing;
-(i) Chi-square analysis protocols
-(ii) Regression model validation
-(iii) Confidence interval calculations
-(4) Data quality assurance measures:
-(a) Outlier detection algorithms;
-(b) Missing data handling strategies;
-(i) Multiple imputation techniques
-(ii) Sensitivity analysis procedures
-
-b. Experimental design considerations:
-(1) Control group establishment;
-(2) Variable manipulation protocols;
-
-B. Qualitative Research Methods
-
-1. Interview Protocols
-Structured and semi-structured data gathering techniques.
-
-| Interview Type | Duration | Participants | Analysis Method |
-|---------------|----------|--------------|-----------------|
-| Structured:   | 45 mins  | 20-30        | Thematic coding |
-| Focus Groups: | 90 mins  | 6-8          | Content analysis|
-| In-depth:     | 60 mins  | 10-15        | Narrative analysis|
-
-Data saturation principles guide sample size determination.
-
-C. Mixed Methods Integration
-
-1. Sequential Explanatory Design
-Quantitative data collection followed by qualitative exploration.`
-
-const processed = indentText(advancedExample)
-// Produces properly nested, indented output
+**Input:**
+```
+A. POLICY OVERVIEW
+1. Purpose and Scope
+a. Applicability
+(1) All employees
+(2) Contractors
+(i) Full-time contractors
+(ii) Part-time contractors
+b. Enforcement
+2. Definitions
+B. PROCEDURES
+1. Access Control
+a. User Authentication
+(1) Multi-factor authentication required
+(i) Hardware tokens
+(ii) Software tokens
+(iii) Biometric verification
+(2) Password requirements
+(i) Minimum 12 characters
+(ii) Special characters required
+(iii) Regular rotation policy
+b. Authorization Levels
+(1) Administrative access
+(2) Standard user access
+(3) Guest access
+2. Data Classification
+a. Confidential data
+b. Internal data
+c. Public data
+C. COMPLIANCE AND MONITORING
 ```
 
 **Output:**
 ```
-RESEARCH METHODOLOGY FRAMEWORK
+A. POLICY OVERVIEW
+    1. Purpose and Scope
+        a. Applicability
+            (1) All employees
+            (2) Contractors
+                    (i) Full-time contractors
+                    (ii) Part-time contractors
+        b. Enforcement
+    2. Definitions
+B. PROCEDURES
+    1. Access Control
+        a. User Authentication
+            (1) Multi-factor authentication required
+                    (i) Hardware tokens
+                    (ii) Software tokens
+                    (iii) Biometric verification
+            (2) Password requirements
+                    (i) Minimum 12 characters
+                    (ii) Special characters required
+                    (iii) Regular rotation policy
+        b. Authorization Levels
+            (1) Administrative access
+            (2) Standard user access
+            (3) Guest access
+    2. Data Classification
+        a. Confidential data
+        b. Internal data
+        c. Public data
+C. COMPLIANCE AND MONITORING
+```
 
-A. Quantitative Analysis Protocols
-    Statistical methods and data collection procedures.
+### Table Support
 
-    1. Data Collection Strategies
-        Systematic approaches to gathering empirical evidence.
+**Input:**
+```
+A. Financial Report
+1. Revenue Analysis
+a. Q1 Results
 
-        a. Survey methodologies encompass:
-            (1) Population sampling techniques;
-            (2) Questionnaire design principles;
-            (3) Response validation procedures:
-                (a) Cross-validation methods;
-                (b) Statistical significance testing;
-                    (i) Chi-square analysis protocols
-                    (ii) Regression model validation
-                    (iii) Confidence interval calculations
-            (4) Data quality assurance measures:
-                (a) Outlier detection algorithms;
-                (b) Missing data handling strategies;
-                    (i) Multiple imputation techniques
-                    (ii) Sensitivity analysis procedures
+| Quarter | Revenue | Growth |
+|---------|---------|--------|
+| Q1      | $1.2M   | 15%    |
+| Q2      | $1.4M   | 17%    |
 
-        b. Experimental design considerations:
-            (1) Control group establishment;
-            (2) Variable manipulation protocols;
+b. Breakdown by department
+(1) Sales department
+(2) Marketing department
+2. Expense Analysis
+B. Future Projections
+```
 
-    B. Qualitative Research Methods
+**Output:**
+```
+A. Financial Report
+    1. Revenue Analysis
+        a. Q1 Results
 
-    1. Interview Protocols
-        Structured and semi-structured data gathering techniques.
+        | Quarter | Revenue | Growth |
+        |---------|---------|--------|
+        | Q1      | $1.2M   | 15%    |
+        | Q2      | $1.4M   | 17%    |
 
-        | Interview Type | Duration | Participants | Analysis Method |
-        |---------------|----------|--------------|-----------------|
-        | Structured:   | 45 mins  | 20-30        | Thematic coding |
-        | Focus Groups: | 90 mins  | 6-8          | Content analysis|
-        | In-depth:     | 60 mins  | 10-15        | Narrative analysis|
+        b. Breakdown by department
+            (1) Sales department
+            (2) Marketing department
+    2. Expense Analysis
+B. Future Projections
+```
 
-        Data saturation principles guide sample size determination.
+### Deep Nesting
 
-    C. Mixed Methods Integration
+**Input:**
+```
+A. System Architecture
+1. Frontend Layer
+a. User Interface
+(1) Web application
+(i) React components
+(ii) State management
+(iii) Routing
+(iv) Authentication flows
+b. Mobile application
+(1) iOS app
+(i) Native components
+(ii) API integration
+(2) Android app
+2. Backend Layer
+a. API Gateway
+b. Microservices
+(1) User service
+(2) Data service
+(3) Notification service
+B. Infrastructure
+1. Cloud Services
+2. Database Systems
+a. Primary database
+b. Cache layer
+C. Security Framework
+```
 
-    1. Sequential Explanatory Design
-        Quantitative data collection followed by qualitative exploration.
+**Output:**
+```
+A. System Architecture
+    1. Frontend Layer
+        a. User Interface
+            (1) Web application
+                    (i) React components
+                    (ii) State management
+                    (iii) Routing
+                    (iv) Authentication flows
+        b. Mobile application
+            (1) iOS app
+                    (i) Native components
+                    (ii) API integration
+            (2) Android app
+    2. Backend Layer
+        a. API Gateway
+        b. Microservices
+            (1) User service
+            (2) Data service
+            (3) Notification service
+B. Infrastructure
+    1. Cloud Services
+    2. Database Systems
+        a. Primary database
+        b. Cache layer
+C. Security Framework
+```
+
+## Supported List Markers
+
+The indenter recognizes and properly handles various list marker types:
+
+- **Uppercase Letters**: A., B., C., ...
+- **Numbers**: 1., 2., 3., ...
+- **Lowercase Letters**: a., b., c., ...
+- **Parenthetical Numbers**: (1), (2), (3), ...
+- **Parenthetical Letters**: (a), (b), (c), ...
+- **Roman Numerals**: (i), (ii), (iii), (iv), ...
+
+## Configuration
+
+### Indentation
+
+The default indentation is 4 spaces per level, but you can customize this:
+
+```typescript
+import { HierarchicalIndenter } from 'hierarchical-text-indenter'
+
+const indenterTabs = new HierarchicalIndenter('\t') // Use tabs
+// or
+const indenter2Spaces = new HierarchicalIndenter('  ') // Use 2 spaces
 ```
 
 ## API Reference
 
-### `indentText(input: string): string`
+### `indentText(text: string): string`
 
-Convenience function that creates a TextIndenter instance and processes the text.
+Convenience function that creates a HierarchicalIndenter instance and processes the text.
 
 **Parameters:**
-- `input` - The text to be indented
+- `text` - The input text to indent
 
 **Returns:**
-- Indented text string
+- Properly indented text string
 
-### `TextIndenter`
+### `class HierarchicalIndenter`
 
-Main class for text indentation.
+Main class for hierarchical text indentation.
+
+#### Constructor
+
+##### `new HierarchicalIndenter(indentString?: string)`
+
+**Parameters:**
+- `indentString` (optional) - String to use for indentation (default: '    ' - 4 spaces)
 
 #### Methods
 
-##### `indentText(input: string): string`
+##### `indentText(text: string): string`
 
-Processes the input text and returns properly indented output.
+Process and indent the provided text.
 
 **Parameters:**
-- `input` - The text to be indented
+- `text` - The input text to indent
 
 **Returns:**
-- Indented text string
+- Properly indented text string
 
-## TypeScript Support
+## Testing
 
-This package includes full TypeScript declarations and supports both ES modules and CommonJS:
+The package includes comprehensive tests:
 
-```typescript
-// ES modules
-import { TextIndenter, indentText } from 'hierarchical-text-indenter'
+```bash
+# Run all tests
+npm test
 
-// CommonJS
-const { TextIndenter, indentText } = require('hierarchical-text-indenter')
+# Run tests with detailed logging
+npm run test:debug
 ```
-
-## CLI Features
-
-- **Demo Mode**: Try the indenter with sample hierarchical text
-- **File Processing**: Process any text file with hierarchical content
-- **Flexible Output**: Save to custom locations or use default tmp folder
-- **Statistics**: See processing time and line counts
-- **Error Handling**: Clear error messages for missing files or invalid options
 
 ## Development
 
 ```bash
+# Clone the repository
+git clone https://github.com/yourusername/hierarchical-text-indenter.git
+
 # Install dependencies
 npm install
 
@@ -485,32 +419,22 @@ npm run build
 # Run tests
 npm test
 
-# Try the demo during development
+# Try the CLI locally
 npm run demo
-
-# Lint and fix code
-npm run lint
 ```
-
-## Browser Support
-
-This package is designed for Node.js environments. For browser usage, you may need to use a bundler like webpack, Rollup, or Vite.
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
 ## License
 
-MIT © Mike Garcia
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## Changelog
 
-### 1.0.0
-- Initial release
-- Support for hierarchical list markers (A., 1., a., (1), (a), (i))
-- Command-line interface with demo mode
-- Table preservation
-- Special content handling
-- Full TypeScript support
-- Zero dependencies
+See [CHANGELOG.md](CHANGELOG.md) for a detailed list of changes.
