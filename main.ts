@@ -12,8 +12,8 @@ const notationPatterns = [
 	{ key: 'numericPeriod', re: /^\d+\./ },
 	{ key: 'numericParen', re: /^\d+\)/ },
 	{ key: 'numericParenthetical', re: /^\(\d+\)/ },
-	{ key: 'numericBracket', re: /^\[\d+\]/ },
-	{ key: 'numericBrace', re: /^\{\d+\}/ },
+	{ key: 'numericBracket', re: /^\[\d+]/ },
+	{ key: 'numericBrace', re: /^\{\d+}/ },
 	{ key: 'numericAngle', re: /^<\d+>/ },
 
 	// Roman‐Numeral List Markers
@@ -21,21 +21,21 @@ const notationPatterns = [
 	{ key: 'numeralParenUpper', re: /^[IVXLCDM]+\)/ },
 	{ key: 'numeralPeriodLower', re: /^[ivxlcdm]+\./ },
 	{ key: 'numeralParenLower', re: /^[ivxlcdm]+\)/ },
-	{ key: 'numeralBracketUpper', re: /^\[[IVXLCDM]+\]/ },
+	{ key: 'numeralBracketUpper', re: /^\[[IVXLCDM]+]/ },
 
 	// Alphabetical List Markers
 	{ key: 'alphaPeriodUpper', re: /^[A-Z]\./ },
 	{ key: 'alphaParenUpper', re: /^[A-Z]\)/ },
 	{ key: 'alphaPeriodLower', re: /^[a-z]\./ },
 	{ key: 'alphaParenLower', re: /^[a-z]\)/ },
-	{ key: 'alphaBracketUpper', re: /^\[[A-Z]\]/ },
+	{ key: 'alphaBracketUpper', re: /^\[[A-Z]]/ },
 
 	// Bullet List Markers
-	{ key: 'bulletSolid', re: /^[\u2022]/ },
-	{ key: 'bulletTriangular', re: /^[\u2023]/ },
-	{ key: 'bulletHollow', re: /^[\u25CB]/ },
-	{ key: 'bulletEnDash', re: /^[\u2013]/ },
-	{ key: 'bulletEmDash', re: /^[\u2014]/ },
+	{ key: 'bulletSolid', re: /^\u2022/ },
+	{ key: 'bulletTriangular', re: /^\u2023/ },
+	{ key: 'bulletHollow', re: /^\u25CB/ },
+	{ key: 'bulletEnDash', re: /^\u2013/ },
+	{ key: 'bulletEmDash', re: /^\u2014/ },
 	{ key: 'bulletHyphen', re: /^-/ },
 	{ key: 'bulletAsterisk', re: /^\*/ },
 	{ key: 'bulletPlus', re: /^\+/ },
@@ -43,9 +43,9 @@ const notationPatterns = [
 	// Other & Region‐Specific Markers
 	{ key: 'circledDigit', re: /^[\u2460-\u2473]/ },
 	{ key: 'circledParenDigit', re: /^[\u2474-\u2487]/ },
-	{ key: 'squareBullet', re: /^[\u25AA]/ },
-	{ key: 'pointerBullet', re: /^[\u25BA]/ },
-	{ key: 'smallPointerBullet', re: /^[\u25B8]/ },
+	{ key: 'squareBullet', re: /^\u25AA/ },
+	{ key: 'pointerBullet', re: /^\u25BA/ },
+	{ key: 'smallPointerBullet', re: /^\u25B8/ },
 ]
 
 // ----------------------------------------------------------------------------
