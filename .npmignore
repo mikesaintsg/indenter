@@ -1,0 +1,31 @@
+# Development files
+src/
+*.ts
+!dist/**/*.d.ts
+tsconfig.json
+tsup.config.ts
+eslint.config.mjs
+
+# Testing, examples, and commands
+tests/
+examples/
+commands/
+test.ts
+main.ts
+input.txt
+output.txt
+
+# Development dependencies
+node_modules/
+.git/
+.gitignore
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
